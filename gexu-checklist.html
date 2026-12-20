@@ -1,0 +1,307 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="粘贴应交名单，选择材料文件夹，按学号、工号或姓名核对未匹配和多份文件。只比对文件名，可在电脑浏览器离线使用，导出 Excel 核对表。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';form-action 'none';object-src 'none';connect-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>格序 · 材料收齐了吗？按名单核对文件名</title>
+<style>*{box-sizing:border-box}body{--ink:#202f49;--blue:#284a91;--line:#d9e0ec;--gray:#54617a;--green:#12664f;margin:0;color:var(--ink);background:#f4f6fb;font:15px/1.72 'Microsoft YaHei','微软雅黑',sans-serif}header{background:white;border-bottom:1px solid var(--line)}.bar,main,footer{width:min(1180px,93%);margin:auto}.bar,.row,.intro,footer{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}.bar{min-height:76px;padding:10px 0}.brand{display:flex;align-items:center;gap:11px;font-weight:bold}.brand b{font-size:23px;letter-spacing:-1px}.brand span{font-size:17px;font-weight:400;border-left:1px solid var(--line);padding-left:12px}.bar small{border-radius:5px;background:#eaf1fe;color:var(--blue);padding:2px 7px;font-size:13px}.muted,.hint,small{color:var(--gray)}.intro{padding:36px 0 25px}.intro h1{line-height:1.3;font-size:clamp(29px,3vw,40px);letter-spacing:-.8px;margin:0 0 9px}p{margin:0 0 13px}.intro p{margin:0;color:var(--gray);max-width:755px}button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #c5d0e0;border-radius:10px;padding:9px 15px;max-width:100%}button{cursor:pointer;font-weight:600;line-height:1.38;min-height:42px}button:hover:not(:disabled){border-color:var(--blue);background:#f0f4fe}button.act,.act{background:var(--blue);border-color:var(--blue);color:white}button.act:hover:not(:disabled){background:#1e3975}button:disabled{opacity:.46;cursor:default}:focus-visible{outline:3px solid #8eb6ea;outline-offset:1px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;min-width:0;margin:0 0 17px}h2{font-size:18px;line-height:1.36;margin:0}h2 em{display:inline-flex;align-items:center;justify-content:center;font-size:15px;background:#e8eeff;color:var(--blue);width:30px;height:30px;border-radius:10px;font-style:normal;margin-right:9px}.hint{font-size:14px;margin:12px 0}.sm{gap:8px;justify-content:flex-start}.sm button{min-height:35px;padding:6px 12px;font-size:14px}textarea{resize:vertical;width:100%;height:181px;display:block;background:#f9fbfe;padding:10px 13px;font:15px/1.68 "Microsoft YaHei",sans-serif;white-space:pre;tab-size:12;border-color:#d5dfed}textarea::placeholder{color:#6b7891}#filesNote{font-size:13px;margin:8px 0 0}.row label{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.rules{padding:17px 22px}.rules select{padding:6px 10px;max-width:100%}.rules .hint{margin:7px 0 0}.badge{color:#73500e;background:#fff3cd;padding:3px 8px;border-radius:5px;font-size:13px}#msg{background:#fff1da;color:#855317;padding:12px 16px;border-radius:10px;margin-bottom:15px;overflow-wrap:anywhere}#msg.good{background:#e0f3eb;color:#125d4b}#msg:empty{display:none}#metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:4px 0 22px}#metrics div{border-right:1px solid var(--line);min-width:0;padding:0 12px}#metrics div:last-child{border:0}#metrics span{font-size:14px;color:var(--gray)}#metrics b{font-size:33px;display:block;line-height:1.48}#metrics .ok{color:var(--green)}#metrics .flag{color:#966014}nav{display:flex;gap:7px;flex-wrap:wrap}nav button{border:none;padding:7px 11px;color:var(--gray);min-height:36px}nav button[aria-pressed="true"]{background:#e8edff;color:#264a98}.scroll{overflow:auto;margin:13px -2px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{min-width:100px;padding:10px 13px;border-bottom:1px solid #e1e7f0;vertical-align:top;overflow-wrap:anywhere;max-width:420px}th{background:#f4f7fc;color:#586783;white-space:nowrap}td:last-child{min-width:208px}.result footer{width:100%}details{font-size:15px}summary{cursor:pointer;font-weight:bold;color:#2c4982}details p{margin:10px 0 0}footer{padding:9px 0 32px;font-size:14px;color:#526178}footer a{color:var(--blue);font-weight:600;text-underline-offset:4px}[hidden]{display:none!important}.blank{padding:20px;color:#59708b;text-align:center}#res{scroll-margin-top:20px}.input-head{min-height:43px}.note{font-size:14px;color:#566780;line-height:1.65;margin:8px 0}.intro .row{gap:8px}
+@media(max-width:900px){.inputs{grid-template-columns:1fr;gap:0}#metrics{grid-template-columns:repeat(3,1fr);row-gap:22px}#metrics div:nth-child(3){border:none}.intro{padding:24px 0}.bar{gap:6px}.card{padding:17px}.row{gap:9px}.row label{max-width:100%}.result .row{align-items:flex-start}.bar>.muted{font-size:13px}.sm button{padding:5px 10px}}
+@media(max-width:490px){#metrics div{padding:0 3px}#metrics b{font-size:26px}#metrics span{font-size:13px}.brand{gap:7px}.brand b{font-size:21px}footer{gap:8px}.card{padding:15px}textarea{height:150px}.rules select{font-size:14px}nav{gap:3px}nav button{font-size:14px;padding:6px 9px}}
+</style></head><body>
+<header><div class="bar"><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#096c56"/><path d="M9 10h12v8H9zm0 12h7v8H9zm11 0h11v8H20z" fill="white"/><path d="M25 10h6v8h-6z" fill="#cced88"/></svg><b>格序</b><span>收件核对</span><small>免费版</small></div><div class="muted">只看文件名和大小　·　不上传材料</div></div></header>
+<main><div class="intro"><div><h1>还有谁的材料没对上？</h1><p>一边放应交名单，一边放收到的文件名。按编号核对，找出没匹配到的、多份的和不在名单里的文件。</p></div><div class="row"><button id="demo">试用虚构示例</button><button id="clear">清空</button></div></div>
+<div id="msg" role="status"></div>
+<div class="inputs">
+<section class="card"><div class="row input-head"><h2><em>1</em>应交名单</h2><span class="badge" id="fiction" hidden>虚构示例</span></div>
+<p class="hint">从 Excel 复制一列编号，可带第二列姓名或备注。不要复制表头。</p>
+<textarea id="people" spellcheck="false" maxlength="750000" aria-label="应交名单" placeholder="001&#9;陈同学&#10;002&#9;童同学&#10;003&#9;白同学"></textarea>
+<p class="note">每行一个唯一编号，最多 5,000 行。若只用姓名，需先排除重名。</p></section>
+<section class="card"><div class="row input-head"><h2><em>2</em>收到的文件</h2><div class="row sm"><button id="select">选文件</button><button id="folder">选文件夹</button></div></div>
+<p class="hint">可以直接粘贴文件名，每行一个。选择文件或文件夹将替换右侧清单。</p>
+<textarea id="names" spellcheck="false" maxlength="2000000" aria-label="文件清单" placeholder="001_申请表.pdf&#10;002-附件.xlsx&#10;003_扫描件.jpg"></textarea>
+<p class="note" id="filesNote">最多 10,000 个。浏览器可能提示“上传”，本工具只在本机生成清单。</p>
+<input hidden type="file" multiple id="choose"><input hidden type="file" multiple webkitdirectory id="dir"></section></div>
+<section class="card rules"><div class="row"><label>核对方式<select id="kind"><option value="prefix">编号在开头，后接分隔符</option><option value="exact">去掉扩展名后完全相同</option><option value="parent">直接上级文件夹名等于编号</option></select></label><div class="row sm"><button id="run" class="act">核对名单</button><button id="save" disabled>导出核对表</button></div></div>
+<p class="hint" id="tip">编号后可接空格、下划线、短横线或括号。例如 001_材料.pdf 匹配 001，0012_材料.pdf 不匹配 001。</p></section>
+<section class="card result" id="res" hidden>
+<div id="metrics"></div>
+<div class="row"><nav id="tabs"><button data-view="all">全部名单</button><button data-view="miss">未匹配</button><button data-view="multi">多份</button><button data-view="other">未归入文件</button><button data-view="skip">忽略项</button></nav><button id="copy">复制未匹配编号</button></div>
+<div class="scroll" id="grid"></div>
+<div class="row"><small id="total"></small><div class="row sm"><button id="prev">上一页</button><button id="next">下一页</button></div></div>
+<p class="hint">结果按名称匹配，不能判断内容、材料真伪或是否真的缺交。提醒前请先核对未归入文件和多份记录。</p></section>
+<details class="card"><summary>匹配规则、零字节文件与隐私</summary>
+<p>默认去除编号首尾空格，保留前导零，区分大小写。文件名只去掉最后一个扩展名。前缀后可接空格、下划线、短横线或左右括号。若文件名同时符合两个编号，它会留在“未归入文件”，不会自动指派。完全相同和上级文件夹模式只比较完整名称。</p>
+<p>选择文件夹时使用文件路径的最后一段目录名作为直接上级。只选单个文件时浏览器不会提供目录名。以点或 ~$ 开头的文件、系统缩略图和桌面配置默认忽略。选文件时可识别零字节文件，粘贴文件名或手工修改清单后无法判断文件大小。</p>
+<p>工作台只使用文件名、相对路径和浏览器提供的大小，不读取文件正文。导出的 Excel 含名单备注和路径，供内部核对。刷新或关闭页面会清空输入，保存在电脑上的文件不受影响。请使用脱敏样本，核对后按规定保管或删除。</p>
+<p>支持电脑端新版 Edge 和 Chrome。若浏览器限制文件夹选择，可改用粘贴文件名。无需压缩材料，无需开启宏。</p>
+</details></main>
+<footer><span>格序 · 收件核对　1.0　/　不含催交通知或自动发消息</span><span>文件仅供内部核对，请勿公开名单。</span></footer>
+<script>'use strict';
+/* 格序 · 浏览器离线读写。ZIP 中仅访问工作簿所需的条目；不取远程引用。 */
+const BookIO = (() => {
+  const utf8 = new TextEncoder(), decode = (data,format='utf-8')=>new TextDecoder(format,{fatal:true}).decode(data);
+  const MiB=1048576, maxRows=60000, maxCols=256, maxCells=600000;
+  const fail = message=>{throw new Error(message)};
+  const join = parts => {
+    const buf = new Uint8Array(parts.reduce((n,p)=>n+p.length,0));
+    let offset=0; for(const p of parts){buf.set(p,offset);offset+=p.length}return buf;
+  };
+  const table = Uint32Array.from({length:256},(_,i)=>{
+    let c=i; for (let j=0;j<8;j++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;
+    return c>>>0;
+  });
+  function crc(data) {
+    let c=0xffffffff;
+    for(let i=0;i<data.length;i++)c=table[(c^data[i])&255]^(c>>>8);
+    return (c^0xffffffff)>>>0;
+  }
+  async function transform(data,compress,limit) {
+    const Type=compress?globalThis.CompressionStream:globalThis.DecompressionStream;
+    if(!Type)fail('浏览器版本较早，请改用新版 Edge 或 Chrome。');
+    let stream;
+    try {stream=new Type('deflate-raw')}catch{fail('浏览器不支持 ZIP 压缩，请使用新版 Edge 或 Chrome。')}
+    const reader=new Blob([data]).stream().pipeThrough(stream).getReader();
+    const parts=[];let n=0;
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      n+=value.byteLength;
+      if(n>limit){await reader.cancel();fail('文件解压后超过限制，请先缩小表格。')}
+      parts.push(value);
+    }
+    return join(parts);
+  }
+  function packHeader(len) {
+    const buf=new Uint8Array(len),v=new DataView(buf.buffer);
+    return {buf,w:(p,x)=>v.setUint16(p,x,true),d:(p,x)=>v.setUint32(p,x,true)};
+  }
+  async function zip(parts,compress=true) {
+    const local=[],central=[];let start=0;
+    for(const [name,src] of parts) {
+      const path=utf8.encode(name), raw=typeof src==='string'?utf8.encode(src):src;
+      if(path.length>65535||raw.length>160*MiB)fail('单个输出文件过大，请分批导出。');
+      let data=compress&&raw.length>128?await transform(raw,true,200*MiB):raw;
+      const method=data===raw?0:8, check=crc(raw), dt=new Date();
+      const time=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1);
+      const date=((Math.max(dt.getFullYear(),1980)-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
+      const h=packHeader(30);h.d(0,0x04034b50);h.w(4,20);h.w(6,0x800);h.w(8,method);
+      h.w(10,time);h.w(12,date);h.d(14,check);h.d(18,data.length);h.d(22,raw.length);h.w(26,path.length);
+      const c=packHeader(46);c.d(0,0x02014b50);c.w(4,20);c.buf.set(h.buf.subarray(4),6);c.d(42,start);
+      local.push(h.buf,path,data);central.push(c.buf,path);
+      start+=30+path.length+data.length;
+      if(start>220*MiB)fail('输出包过大，请分批处理。');
+    }
+    const end=packHeader(22);end.d(0,0x06054b50);end.w(8,parts.length);end.w(10,parts.length);
+    end.d(12,central.reduce((a,c)=>a+c.length,0));end.d(16,start);
+    return join([...local,...central,end.buf]);
+  }
+  const strVal=x=>x==null?'':typeof x==='object'?x.label:String(x);
+  const blank=x=>strVal(x).trim().length===0;
+  function colName(i){let s=''; for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s}
+  const xesc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+  function textXML(v){
+    let t=String(v);if(t.length>32767)fail('有单元格超过 Excel 的 32,767 字符上限。');
+    return xesc(t.replace(/_x[0-9a-fA-F]{4}_/gi,match=>'_x005F_'+match.slice(1)).replace(/[\x00-\x08\x0b-\x0d\x0e-\x1f\ufffe\uffff]/g,x=>'_x'+x.charCodeAt(0).toString(16).padStart(4,'0').toUpperCase()+'_'));
+  }
+  function uniqLabel(name,used,limit=31,asFile=false) {
+    const forbidden=asFile?/[\\/:*?"<>|\x00-\x1f\u202a-\u202e\u2066-\u2069]/g:/[\\/:*?\[\]\x00-\x1f]/g;
+    let base=String(name).replace(forbidden,'_').trim().replace(/^'+|'+$/g,'').replace(/[ .]+$/,'')||'空白';
+    if(/^(?:(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)|history$)/i.test(base))base='_'+base;
+    for(let i=1;;i++){
+      const suffix=i===1?'':' ('+i+')';
+      const tag=base.slice(0,limit-suffix.length).replace(/[\ud800-\udbff]$/,'').replace(/[ .']+$/,'')+suffix;
+      const key=tag.normalize('NFC').toLowerCase();
+      if(tag&&!used.has(key)){used.add(key);return tag}
+    }
+  }
+  const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',relNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+  const fmtCodes=['yyyy-mm-dd','yyyy-mm-dd hh:mm:ss','hh:mm:ss','[h]:mm:ss',...Array.from({length:7},(_,i)=>i?'0.'+'0'.repeat(i)+'%':'0%')];
+  function styles(){
+    return xml+'<styleSheet xmlns="'+ns+'"><numFmts count="'+fmtCodes.length+'">'+fmtCodes.map((c,i)=>'<numFmt numFmtId="'+(164+i)+'" formatCode="'+c+'"/>').join('')+'</numFmts>'+
+      '<fonts count="2"><font><sz val="10"/><name val="Microsoft YaHei"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Microsoft YaHei"/></font></fonts>'+
+      '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF126453"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+      '<cellXfs count="'+(2+fmtCodes.length)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center"/></xf>'+
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFill="1" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+
+      fmtCodes.map((f,i)=>'<xf numFmtId="'+(164+i)+'" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1" applyNumberFormat="1"><alignment vertical="center"/></xf>').join('')+
+      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+  function cellXML(x,addr,h){
+    if(x==null||x==='')return '';
+    const start='<c r="'+addr+'" ';
+    if(h)return start+'s="1" t="inlineStr"><is><t xml:space="preserve">'+textXML(x)+'</t></is></c>';
+    if(typeof x==='number'&&Number.isFinite(x))return start+'t="n"><v>'+x+'</v></c>';
+    if(typeof x==='boolean')return start+'t="b"><v>'+(x?1:0)+'</v></c>';
+    if(typeof x==='object'&&Number.isFinite(x.n)){
+      const s=x.kind==='percent'?6+x.places:2+['date','datetime','time','elapsed'].indexOf(x.kind);
+      return start+'s="'+s+'" t="n"><v>'+x.n+'</v></c>';
+    }
+    return start+'t="inlineStr"><is><t xml:space="preserve">'+textXML(x)+'</t></is></c>';
+  }
+  function worksheet({headers,rows}){
+    const letters=headers.map((_,i)=>colName(i));
+    const widths=headers.map((s,i)=>{
+      let size=Math.max(12,strVal(s).replace(/[^\x00-\x7f]/g,'aa').length+5);
+      for(let j=0;j<Math.min(160,rows.length);j++){
+        const t=strVal(rows[j][i]);size=Math.max(size,t.slice(0,52).replace(/[^\x00-\x7f]/g,'aa').length+3);
+      }
+      return Math.min(size,56);
+    });
+    const bounds='A1:'+letters.at(-1)+(rows.length+1);
+    const parts=[xml,'<worksheet xmlns="'+ns+'"><dimension ref="'+bounds+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="19"/><cols>',
+      widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join(''),'</cols><sheetData>'];
+    for(let i=0;i<=rows.length;i++){
+      const row=i?rows[i-1]:headers;let body='';
+      for(let j=0;j<headers.length;j++)body+=cellXML(row[j],letters[j]+(i+1),i===0);
+      parts.push('<row r="'+(i+1)+'"'+(i===0?' ht="26" customHeight="1"':'')+'>'+body+'</row>');
+    }
+    parts.push('</sheetData><autoFilter ref="'+bounds+'"/></worksheet>');
+    return parts.join('');
+  }
+  async function makeBook(sheets){
+    const used=new Set(),names=sheets.map(s=>uniqLabel(s.name,used));
+    if(!sheets.length||sheets.length>305)fail('导出工作表数量不合适，请检查分组。');
+    const list=(fun)=>names.map((name,i)=>fun(i+1,xesc(name))).join('');
+    const parts=[
+      ['[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+list(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>')+'</Types>'],
+      ['_rels/.rels',xml+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+relNS+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml',xml+'<workbook xmlns="'+ns+'" xmlns:r="'+relNS+'"><bookViews><workbookView activeTab="0"/></bookViews><sheets>'+list((i,n)=>'<sheet name="'+n+'" sheetId="'+i+'" r:id="rId'+i+'"/>')+'</sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels',xml+'<Relationships xmlns="'+pkg+'">'+list(i=>'<Relationship Id="rId'+i+'" Type="'+relNS+'/worksheet" Target="worksheets/sheet'+i+'.xml"/>')+'<Relationship Id="style" Type="'+relNS+'/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml',styles()],
+      ...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',worksheet(s)])
+    ];
+    return zip(parts);
+  }
+  function download(bytes,name){
+    const a=document.createElement('a');
+    const type=name.endsWith('.xlsx')?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':name.endsWith('.zip')?'application/zip':name.endsWith('.json')?'application/json':'application/octet-stream';
+    const url=URL.createObjectURL(new Blob([bytes],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  return {makeBook,download};
+})();</script><script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id),bad=m=>{throw Error(m)},esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines=s=>s.split(/\r\n|\r|\n/);
+let state=null,view='all',index=0,sizes=null,example=false;
+const say=(s='',good=false)=>{$('msg').textContent=s;$('msg').className=good?'good':''};
+const menus={prefix:'编号后可接空格、下划线、短横线或括号。例如 001_材料.pdf 匹配 001，0012_材料.pdf 不匹配 001。',exact:'只去掉最后一个扩展名。例如 003.pdf 匹配 003，003_图片.jpg 不匹配 003。',parent:'选择文件夹，或粘贴包含目录的相对路径。例如 材料/003/附件.pdf 匹配 003。'};
+function clearResult(){state=null;$('save').disabled=true;$('res').hidden=true;$('grid').replaceChildren();$('metrics').replaceChildren();say()}
+function reset(){clearResult();example=false;$('fiction').hidden=true;sizes=null;
+ $('people').value=$('names').value='';$('kind').value='prefix';$('tip').textContent=menus.prefix;
+ $('filesNote').textContent='最多 10,000 个。浏览器可能提示“上传”，本工具只在本机生成清单。'
+}
+function analyze(){
+ const dict=new Map(),loose=[],skip=[],pairs=[];
+ const roster=lines($('people').value),paths=lines($('names').value);
+ for(const [i,line] of roster.entries()){
+  if(!line.trim())continue;
+  const cols=line.split('\t').map(t=>t.trim());
+  if(cols.length>2||!cols[0]||cols[0].length>128||(cols[1]||'').length>256)bad('名单第 '+(i+1)+' 行格式不符。首列应有编号，第二列为可选备注，请勿复制多余列。');
+  const [id,name='']=cols;
+  if(dict.has(id))bad('名单第 '+(i+1)+' 行编号与第 '+dict.get(id).pos+' 行重复。请先改用唯一编号。');
+  dict.set(id,{id,name,files:[],pos:i+1});
+  if(dict.size>5000)bad('应交名单最多 5,000 行。请将同一批的名单和文件一起分开核对。');
+ }
+ if(!dict.size)bad('请先填写应交名单，不要包含表头。');
+ let supplied=0,withPath=0;
+ const mode=$('kind').value;
+ for(const [n,raw] of paths.entries()){
+  let path=raw.trim().replace(/^"(.*)"$/,'$1').replace(/\\/g,'/');
+  if(!path)continue;
+  if(++supplied>10000||path.length>2048)bad('最多处理 10,000 个文件，每条路径不超过 2,048 个字符。');
+  const parts=path.split('/'),leaf=parts.at(-1);
+  if(parts.length>1)withPath++;
+  if(!leaf||leaf.startsWith('.')||leaf.startsWith('~$')||/^(desktop\.ini|thumbs\.db)$/i.test(leaf)){skip.push([path,'系统项、临时文件或空名称']);continue}
+  if(sizes&&sizes[n]===0){loose.push([path,'空文件，请补充内容']);continue}
+  const base=leaf.replace(/\.[^.]+$/,'').trim();
+  const hits=new Set();
+  function hit(s){if(dict.has(s))hits.add(s)}
+  if(mode==='parent'){
+   if(parts.length<2){loose.push([path,'缺少上级目录']);continue}
+   hit(parts.at(-2).trim());
+  }else{
+   hit(base);
+   if(mode==='prefix'){
+    for(let i=1;i<=128&&i<base.length;i++)if(/[\s_()（）-]/u.test(base[i]))hit(base.slice(0,i));
+   }
+  }
+  if(hits.size!==1){loose.push([path,hits.size?'符合多个编号，请手动确认':'未找到匹配编号']);continue}
+  const v=dict.get(hits.values().next().value);v.files.push(path);pairs.push([v.id,v.name,path]);
+ }
+ if(!supplied)bad('请先选择文件，或在右侧粘贴文件名。');
+ if(mode==='parent'&&!withPath)bad('没有读到文件夹路径。请用「选文件夹」导入，或切换到文件名匹配。');
+ const all=[...dict.values()].map(t=>[t.id,t.name,t.files.length===0?'未匹配':t.files.length>1?'多份':'单份',t.files.length,t.files[0]||'']);
+ const miss=all.filter(r=>!r[3]),multi=all.filter(r=>r[3]>1),one=all.length-miss.length-multi.length;
+ if(supplied!==pairs.length+skip.length+loose.length)bad('文件总数核对失败，请保留源数据重试。');
+ return {all,miss,multi,one,other:loose,skip,pairs,supplied,mode,source:sizes?'浏览器文件列表':'粘贴或编辑后的文件名'};
+}
+const title=['编号','姓名或备注','匹配状态','文件数','首个匹配文件'],outside=['文件名或相对路径','原因'];
+function draw(){
+ if(!state)return;
+ const records=state[view],count=records.length,pages=Math.max(1,Math.ceil(count/20));
+ index=Math.max(0,Math.min(index,pages-1));
+ const heads=['other','skip'].includes(view)?outside:title;
+ const show=records.slice(index*20,index*20+20);
+ $('grid').innerHTML=count?'<table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+show.map(row=>'<tr>'+row.map(t=>'<td>'+esc(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="blank">本项没有记录</div>';
+ $('grid').scrollLeft=0;
+ $('total').textContent='本页签 '+count+' 条 · 第 '+(index+1)+' / '+pages+' 页　｜　共 '+state.supplied+' 个文件，归入 '+state.pairs.length+' 个，未归入 '+state.other.length+' 个，忽略 '+state.skip.length+' 个。';
+ $('prev').disabled=index===0;$('next').disabled=index===pages-1;
+ $('copy').disabled=!state.miss.length;
+ for(const t of $('tabs').children)t.setAttribute('aria-pressed',String(t.dataset.view===view));
+}
+function run(){
+ clearResult();
+ try{
+  const s=analyze();state=s;view='all';index=0;
+  $('metrics').innerHTML=[['应交名单',s.all.length],['单份匹配',s.one,'ok'],['多份匹配',s.multi.length,'flag'],['未匹配编号',s.miss.length,'flag'],['未归入文件',s.other.length,'flag']].map(([k,n,c])=>'<div><span>'+k+'</span><b class="'+(c||'')+'">'+n+'</b></div>').join('');
+  $('res').hidden=false;$('save').disabled=false;draw();
+  if($('metrics').getBoundingClientRect().bottom>innerHeight)$('res').scrollIntoView({block:'start'});
+ }catch(e){say(e.message);$('msg').scrollIntoView({block:'nearest'})}
+}
+$('demo').onclick=()=>{
+ if(!example&&($('people').value.trim()||$('names').value.trim())){say('已有输入。请先核对并导出，清空后再试用示例。');return}
+ reset();example=true;$('fiction').hidden=false;
+ $('people').value='001\t陈同学\n002\t童同学\n003\t白同学\n004\t何同学\n005\t肖同学\n006\t徐同学\n007\t周同学';
+ $('names').value='001_申请表.pdf\n002-申请表.pdf\n003_申请表.pdf\n003_修改版.pdf\n005_申请表.pdf\n0067_申请表.pdf\n007_申请表.pdf\n~$002-申请表.docx';
+ $('filesNote').textContent='0067 不属于 006。临时文件 ~$002-申请表.docx 会被忽略。';
+ run();
+};
+$('clear').onclick=reset;$('run').onclick=run;
+$('select').onclick=()=>$('choose').click();$('folder').onclick=()=>$('dir').click();
+for(const id of ['choose','dir'])$(id).onchange=e=>{
+ const files=Array.from(e.target.files);e.target.value='';
+ if(!files.length)return;
+ if(files.length>10000)return say('超过 10,000 个文件，未替换原清单。请缩小选取范围。');
+ const names=files.map(f=>f.webkitRelativePath||f.name);
+ if(names.some(n=>/[\r\n]/.test(n))||names.join('\n').length>2000000)return say('文件名包含换行或总长度过大。未替换原清单，请分批选择。');
+ if(example){reset();say('已移除示例。请填入与这批文件对应的真实名单。',true)}else clearResult();
+ $('names').value=names.join('\n');sizes=files.map(f=>f.size);
+ $('filesNote').textContent='已选择 '+files.length+' 个文件，仅使用文件名、相对路径和大小。';
+};
+for(const id of ['people','names'])$(id).oninput=()=>{
+ if(example){
+  const edit=$(id).value;reset();$(id).value=edit;
+  say('已移除另一侧的示例内容。开始核对前请确认两侧属于同一批。',true)
+ }else clearResult();
+ if(id==='names'){sizes=null;$('filesNote').textContent='当前按文字清单核对，不能判断文件大小。'}
+};
+$('kind').onchange=()=>{clearResult();$('tip').textContent=menus[$('kind').value]};
+$('tabs').onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;index=0;draw()}};
+$('prev').onclick=()=>{index--;draw()};$('next').onclick=()=>{index++;draw()};
+$('copy').onclick=async()=>{
+ if(!state?.miss.length)return;
+ const values=state.miss.map(r=>r[0]);
+ if(values.some(v=>/^[=+@-]/.test(v))){say('编号以公式符号开头。为避免误作公式，请改用「导出核对表」保留文本。');$('msg').scrollIntoView({block:'nearest'});return}
+ try{await navigator.clipboard.writeText(values.join('\n'));$('copy').textContent='已复制 '+values.length+' 个编号';setTimeout(()=>$('copy').textContent='复制未匹配编号',2400)}
+ catch{say('浏览器未允许复制。可用「导出核对表」查看未匹配编号。');$('msg').scrollIntoView({block:'nearest'})}
+};
+$('save').onclick=async()=>{
+ if(!state||$('save').disabled)return;const s=state;$('save').disabled=true;
+ try{
+  const sheets=[{name:'名单核对',headers:title,rows:s.all},{name:'未匹配编号',headers:title.slice(0,2),rows:s.miss.map(r=>r.slice(0,2))},{name:'匹配明细',headers:['编号','姓名或备注','文件名或相对路径'],rows:s.pairs},{name:'未归入文件',headers:outside,rows:s.other},{name:'忽略项',headers:outside,rows:s.skip},{name:'核对口径',headers:['核对项','说明'],rows:[['核对方式',$('kind').selectedOptions[0].textContent],['清单来源',s.source],['文件总数',s.supplied],['已归入',s.pairs.length],['未归入',s.other.length],['忽略',s.skip.length],['提示','只核对名称，无法判断内容或是否真正缺交。请先核查未归入文件。']]}];
+  const data=await BookIO.makeBook(sheets);
+  if(s===state){BookIO.download(data,'格序_收件核对_内部留存.xlsx');say('已请求下载。核对表包含姓名或备注和文件路径，请仅供内部核对。',true);$('msg').scrollIntoView({block:'nearest'})}
+ }catch(e){say('未能导出。'+e.message);$('msg').scrollIntoView({block:'nearest'})}
+ finally{if(s===state)$('save').disabled=false}
+};
+})();
+</script></body></html>
